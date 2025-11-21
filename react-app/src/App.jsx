@@ -2,7 +2,7 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Flex, Box, Text, TextField, IconButton, Spinner, ScrollArea, Strong } from "@radix-ui/themes";
-import { PaperPlaneIcon, FaceIcon } from "@radix-ui/react-icons";
+import { PaperPlaneIcon, FaceIcon, Spinner } from "@radix-ui/react-icons";
 //import './App.css';
 import groqApiKey from './groqkey';
 
@@ -44,22 +44,23 @@ export default class App extends React.Component {
 
     const requestBodyJson = JSON.stringify(requestBodyObj);
 
-    // TODO start spinner
+    // start spinner
+    this.setState({ isLoading: true });
     fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer '+groqApiKey
+        Authorization: 'Bearer ' + groqApiKey
       },
       body: requestBodyJson
     })
-    .then(res=>res.json())
-    .then(res=>{
+    .then((res) => res.json())
+    .then((res) => {
       console.log(res);
       // TODO append answer to messages[]
 
     })
     .catch(console.warn)
-    .finally(()=>this.setState({isLoading: false}));
+    .finally(() => this.setState({ isLoading: false }));
   }
 
   handleEnter = e => {
