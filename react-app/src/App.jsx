@@ -10,7 +10,7 @@ export default class App extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      isLoading: true,
+      isLoading: false,
       conversation: {
         model: 'llama-3.1-8b-instant',
         messages: [],
