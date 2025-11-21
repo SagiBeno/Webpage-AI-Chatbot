@@ -2,7 +2,7 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Flex, Box, Text, TextField, IconButton, Spinner, ScrollArea, Strong } from "@radix-ui/themes";
-import { PaperPlaneIcon, FaceIcon, Spinner } from "@radix-ui/react-icons";
+import { PaperPlaneIcon, FaceIcon } from "@radix-ui/react-icons";
 //import './App.css';
 import groqApiKey from './groqkey';
 
@@ -106,8 +106,8 @@ export default class App extends React.Component {
                 const cleaned = msg.content.replace(/<think>[\s\S]*?<\/think>/, '').trim();
                 return (
                   <div key={i}>
-                    <h5>TODO - Face icon {msg.role}</h5>
-                    TODO - use react markdown for: {cleaned}
+                    <h5><FaceIcon />{msg.role.replace('user', 'You:').replace('system', 'AI:')}</h5>
+                    <ReactMarkdown>{cleaned}</ReactMarkdown>
                   </div>
                 );
               } else return <div key={i}></div>
@@ -119,7 +119,7 @@ export default class App extends React.Component {
 
         {/* Input bar or Spinner */}
 
-        {this.state.isLoading ? <p>&#x23F3; TODO - custom spinner &#x23F3; </p> :
+        {this.state.isLoading ? <Spinner /> :
 
           <Box onKeyDown={this.handleEnter}>
             <p>
@@ -127,7 +127,7 @@ export default class App extends React.Component {
               style={{minWidth: '90vw', minHeight: '40px'}}
               onChange={e=>this.setState({question: e.target.value})} />
               <IconButton onClick={this.sendQuestion} id='btnSend' name='btnSend' aria-label='btnSend'>
-                TODO - Paper plane icon
+                <PaperPlaneIcon />
               </IconButton>
             </p>
           </Box>
