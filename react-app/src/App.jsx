@@ -21,57 +21,61 @@ export default class App extends React.Component {
     const question = this.state.question;
     //console.log('sendQuestion question', question);
 
-    const requestBodyObj = {
-        messages: [
-          ...this.state.conversation.messages,
-          {
-            role: 'user',
-            content: question
-          }
-        ],
-      model: this.state.conversation.model
-    };
+    if (!question.trim()) return;
+    else {
+        const requestBodyObj = {
+          messages: [
+            ...this.state.conversation.messages,
+            {
+              role: 'user',
+              content: question
+            }
+          ],
+        model: this.state.conversation.model
+      };
 
-    this.setState( (prev) => (
-      {
-        question: '',
-        conversation: {
-          ...prev.conversation,
-          messages: [...prev.conversation.messages, { role: 'user', content: question }]
-        }
-      }
-    ));
-
-    const requestBodyJson = JSON.stringify(requestBodyObj);
-
-    // start spinner
-    this.setState({ isLoading: true });
-    fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + groqApiKey
-      },
-      body: requestBodyJson
-    })
-    .then((res) => res.json())
-    .then((res) => {
-      console.log(res);
-      this.setState((prev) => (
+      this.setState( (prev) => (
         {
           question: '',
           conversation: {
             ...prev.conversation,
-            messages: [...prev.conversation.messages, { role: 'system', content: res.choices[0].message.content }]
+            messages: [...prev.conversation.messages, { role: 'user', content: question }]
           }
         }
       ));
-    })
-    .catch(console.warn)
-    .finally(() => this.setState({ isLoading: false }));
-  }
+
+      const requestBodyJson = JSON.stringify(requestBodyObj);
+
+      // start spinner
+      this.setState({ isLoading: true });
+      fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + groqApiKey
+        },
+        body: requestBodyJson
+      })
+      .then((res) => res.json())
+      .then((res) => {
+        console.log(res);
+        this.setState((prev) => (
+          {
+            question: '',
+            conversation: {
+              ...prev.conversation,
+              messages: [...prev.conversation.messages, { role: 'system', content: res.choices[0].message.content }]
+            }
+          }
+        ));
+      })
+      .catch(console.warn)
+      .finally(() => this.setState({ isLoading: false }));
+    }
+  } 
 
   handleEnter = e => {
-    if (e.key == 'Enter') this.sendQuestion(null);
+    if (e.key == 'Enter' && !this.state.isLoading) this.sendQuestion(null);
   }
 
   render() {
@@ -116,25 +120,21 @@ export default class App extends React.Component {
           </Box>
         </div>
 
-
         {/* Input bar or Spinner */}
 
-        {this.state.isLoading ? <Spinner /> :
+        {this.state.isLoading ? <Box style={{minWidth: '90vw', minHeight: '40px'}}><Spinner size="3"/></Box> :
 
           <Box onKeyDown={this.handleEnter}>
             <p>
               <input type="text" id="inputQuestion" name="inputQuestion" placeholder="Ask…"
-              style={{minWidth: '90vw', minHeight: '40px'}}
+              style={{minWidth: '90vw', minHeight: '40px', marginRight: '5px'}}
               onChange={e=>this.setState({question: e.target.value})} />
               <IconButton onClick={this.sendQuestion} id='btnSend' name='btnSend' aria-label='btnSend'>
                 <PaperPlaneIcon />
               </IconButton>
             </p>
           </Box>
-
         }
-
-
       </Flex>
     );
   }
