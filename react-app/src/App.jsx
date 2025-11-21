@@ -56,8 +56,15 @@ export default class App extends React.Component {
     .then((res) => res.json())
     .then((res) => {
       console.log(res);
-      // TODO append answer to messages[]
-
+      this.setState((prev) => (
+        {
+          question: '',
+          conversation: {
+            ...prev.conversation,
+            messages: [...prev.conversation.messages, { role: 'system', content: res.choices[0].message.content }]
+          }
+        }
+      ));
     })
     .catch(console.warn)
     .finally(() => this.setState({ isLoading: false }));
