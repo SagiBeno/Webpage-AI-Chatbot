@@ -21,9 +21,26 @@ export default class App extends React.Component {
     const question = this.state.question;
     //console.log('sendQuestion question', question);
 
-    const requestBodyObj = 'TODO state conversation';
-    // TODO append question to messages[]
-    // TODO save conversation to state
+    const requestBodyObj = {
+        messages: [
+          ...this.state.conversation.messages,
+          {
+            role: 'user',
+            content: question
+          }
+        ],
+      model: this.state.conversation.model
+    };
+
+    this.setState( (prev) => (
+      {
+        question: '',
+        conversation: {
+          ...prev.conversation,
+          messages: [...prev.conversation.messages, { role: 'user', content: question }]
+        }
+      }
+    ));
 
     const requestBodyJson = JSON.stringify(requestBodyObj);
 
