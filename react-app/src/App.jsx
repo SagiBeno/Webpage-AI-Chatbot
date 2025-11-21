@@ -1,10 +1,10 @@
-// TODO - npm i cors react-markdown @radix-ui/themes @radix-ui/react-icons
+// npm i cors react-markdown @radix-ui/themes @radix-ui/react-icons
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Flex, Box, Text, TextField, IconButton, Spinner, ScrollArea, Strong } from "@radix-ui/themes";
 import { PaperPlaneIcon, FaceIcon } from "@radix-ui/react-icons";
 //import './App.css';
-import groqApiKey from './groqkey'; // TODO fill API key
+import groqApiKey from './groqkey';
 
 export default class App extends React.Component {
   state = {
@@ -18,7 +18,7 @@ export default class App extends React.Component {
 
   sendQuestion = () => {
     //console.log('sendQuestion state', this.state);
-    const question = 'TODO state question';
+    const question = this.state.question;
     //console.log('sendQuestion question', question);
 
     const requestBodyObj = 'TODO state conversation';
