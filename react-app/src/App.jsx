@@ -145,9 +145,9 @@ export default class App extends React.Component {
           <Box onKeyDown={this.handleEnter}>
             <p>
               <input type="text" id="inputQuestion" name="inputQuestion" placeholder="Ask…"
-              style={{minWidth: '90vw', minHeight: '40px', marginRight: '5px'}}
+              style={{minWidth: '90vw', minHeight: '40px', marginRight: '5px', borderRadius: '10px'}}
               onChange={e=>this.setState({question: e.target.value})} />
-              <IconButton onClick={this.sendQuestion} id='btnSend' name='btnSend' aria-label='btnSend'>
+              <IconButton onClick={this.sendQuestion} id='btnSend' name='btnSend' aria-label='btnSend' style={{marginTop: '0.5rem', cursor: 'pointer'}}>
                 <PaperPlaneIcon />
               </IconButton>
             </p>
